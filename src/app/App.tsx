@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
 import profileImg from "../imports/Foto_de_Augusto_Sousa.jpg";
 import img8 from "../imports/Foto_de_Augusto_Sousa_(8).jpg";
@@ -24,6 +25,16 @@ import {
 
 
 export default function App() {
+  const [isHeroVisible, setIsHeroVisible] = useState(false);
+
+  useEffect(() => {
+    const frameId = requestAnimationFrame(() => {
+      setIsHeroVisible(true);
+    });
+
+    return () => cancelAnimationFrame(frameId);
+  }, []);
+
   const portfolioItems = [
     {
       image:
@@ -56,14 +67,55 @@ export default function App() {
   ];
 
   const carouselImages = [
-    img8,
-    img6,
-    img5,
-    img4,
-    img3,
-    img2,
-    img1,
-    imgBase1,]
+    {
+      id: 1,
+      img: img8,
+      title: "Imagem 8",
+      description: "Descrição da imagem 8",
+    },
+    {
+      id: 2,
+      img: img6,
+      title: "Imagem 6",
+      description: "Descrição da imagem 6",
+    },
+    {
+      id: 3,
+      img: img5,
+      title: "Imagem 5",
+      description: "Descrição da imagem 5",
+    },
+    {
+      id: 4,
+      img: img4,
+      title: "Imagem 4",
+      description: "Descrição da imagem 4",
+    },
+    {
+      id: 5,
+      img: img3,
+      title: "Imagem 3",
+      description: "Descrição da imagem 3",
+    },
+    {
+      id: 6,
+      img: img2,
+      title: "Imagem 2",
+      description: "Descrição da imagem 2",
+    },
+    {
+      id: 7,
+      img: img1,
+      title: "Imagem 1",
+      description: "Descrição da imagem 1",
+    },
+    {
+      id: 8,
+      img: imgBase1,
+      title: "Imagem Base 1",
+      description: "Descrição da imagem base 1",
+    },
+  ];
 
   const sliderSettings = {
     dots: false,
@@ -117,12 +169,28 @@ export default function App() {
     },
   ];
 
+  const handleContactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    const subject = encodeURIComponent(`Contato via landing page - ${name}`);
+    const body = encodeURIComponent(
+      `Nome: ${name}\nE-mail: ${email}\n\nMensagem:\n${message}`
+    );
+
+    window.location.href = `mailto:alegahcamtav@gmail.com?subject=${subject}&body=${body}`;
+  };
+
   return (
-    <div className="size-full overflow-auto scroll-smooth bg-background">
+    <div className="min-h-screen w-full overflow-auto scroll-smooth bg-background flex flex-col">
       {/* Header Navigation */}
-      <header className="font-noto-serif sticky top-0 z-50 w-full backdrop-blur-md bg-foreground/80 border-b border-border/30 h-[80px] flex items-center shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-all duration-500 ease-in-out">
-        <div className="max-w-6xl w-full mx-auto px-6 py-4 flex items-center justify-between">
-          <a href="#home" className="text-2xl font-noto-serif text-muted uppercase">
+      <header className="font-noto-serif fixed inset-x-0 top-0 z-50 w-full backdrop-blur-md bg-foreground/80 border-b border-border/30 h-[80px] flex items-center shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-all duration-500 ease-in-out">
+        <div className="max-w-6xl w-full mx-auto py-4 max-sm:px-6 flex items-center justify-between">
+          <a href="#home" className="text-2xl max-sm:text-base font-noto-serif text-muted uppercase">
             Alexssandra Gaetana
           </a>
           <nav className="hidden md:flex items-center gap-8">
@@ -133,7 +201,7 @@ export default function App() {
           </nav>
           {/* Mobile menu could be implemented here if needed, but keeping it simple for now */}
           <div className="md:hidden flex items-center gap-4">
-            <a href="#contact" className="text-sm font-medium text-rose-600">Contato</a>
+            <a href="#contact" className="text-sm font-medium text-primary">Contato</a>
           </div>
         </div>
       </header>
@@ -141,36 +209,39 @@ export default function App() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative min-h-screen overflow-hidden"
+        className="relative min-h-screen overflow-hidden lg:pt-20 "
       >
         <img
           src={img6}
           alt="Alexssandra Gaetana"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover max-sm:-mt-20 lg:pl-[12%]"
         />
-        <div className="absolute inset-0 bg-background/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/60 to-background/10" />
+        <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background/80 via-background/50 to-background/5" />
 
-        <div className="relative z-10 flex min-h-screen items-center px-6 sm:px-10">
+        <div
+          className={`relative z-10 flex min-h-screen items-center max-sm:items-end max-sm:pb-28 px-6 sm:px-10 transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}
+        >
           <div className="mx-auto w-full max-w-6xl">
-            <div className="max-w-3xl text-left text-white">
-              <span className="mb-6 inline-block text-xs font-semibold uppercase tracking-[0.4em] text-amber-300">
-                Aura & Essence
-              </span>
-
-              <h1 className="font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl">
+            <div className="max-w-3xl text-left text-muted">
+              <h1
+                className={`font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
+              >
                 Promotora de Vendas
                 <br />
                 Perfumaria & Beleza
               </h1>
 
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl text-justify">
+              <p
+                className={`mt-8 max-sm:mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl text-justify transition-all duration-700 delay-150 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
+              >
                 Transformando sonhos de beleza em realidade através de consultorias personalizadas e conhecimento especializado nas melhores fragrâncias e cosméticos.
               </p>
 
               <a
                 href="#contact"
-                className="mt-10 inline-flex items-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors duration-300 hover:bg-amber-400"
+                className={`mt-8 max-sm:mt-6 max-sm:w-full max-sm:text-center max-sm:flex max-sm:justify-center inline-flex items-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-background hover:bg-amber-400 transition-all duration-700 delay-300 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
               >
                 Entre em Contato
               </a>
@@ -181,19 +252,19 @@ export default function App() {
 
       {/* About Section */}
       <section id="about" className="bg-background px-6 py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-14 md:grid md:grid-cols-2">
           <div className="relative">
             <div className="absolute -inset-5 rounded-sm bg-gradient-to-br from-primary/15 via-transparent to-transparent blur-2xl" />
-            <div className="relative border border-zinc-800 bg-zinc-950 p-3 shadow-[0_0_0_1px_rgba(212,175,55,0.12)]">
+           
               <ImageWithFallback
                 src={profileImg}
                 alt="Retrato de Alexssandra Gaetana"
                 className="aspect-[4/5] w-full object-cover"
               />
-            </div>
+          
           </div>
 
-          <div className="text-zinc-200">
+          <div className="text-muteds">
             <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
               Sobre Mim
             </span>
@@ -212,10 +283,10 @@ export default function App() {
                 const Icon = spec.icon;
                 return (
                   <div key={index} className="flex flex-col items-center">
-                    <div className="size-10 mx-auto bg-primary/50 rounded-full flex items-center justify-center">
+                    <div className="size-10 mx-auto bg-primary rounded-full flex items-center justify-center">
                       <Icon className="w-5 h-5 text-secondary" />
                     </div>
-                    <p className="mt-2 font-manrope text-xs uppercase tracking-[0.22em] text-zinc-400">
+                    <p className="mt-2 font-manrope text-xs uppercase tracking-[0.22em] text-muted-foreground">
                       {spec.title}
                     </p>
                   </div>
@@ -228,7 +299,7 @@ export default function App() {
       </section>
 
       {/* Portfolio Gallery */}
-      <section id="expertise" className="bg-background px-6 py-24">
+      <section id="expertise" className="bg-background px-6 py-20">
         <div className="max-w-6xl mx-auto">
           <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
             Expertise
@@ -243,7 +314,7 @@ export default function App() {
                 key={index}
                 className="group relative overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[5/3] overflow-hidden">
                   <ImageWithFallback
                     src={item.image}
                     alt={item.title}
@@ -252,10 +323,10 @@ export default function App() {
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex items-end">
                   <div className="p-6 text-muted">
-                    <h3 className="text-2xl mb-2 font-noto-serif">
+                    <h3 className="text-2xl max-sm:text-base mb-2 font-noto-serif">
                       {item.title}
                     </h3>
-                    <p className="text-muted-foreground font-manrope text-lg">
+                    <p className="text-muted-foreground font-manrope text-lg max-sm:text-sm">
                       {item.description}
                     </p>
                   </div>
@@ -267,23 +338,33 @@ export default function App() {
       </section>
 
       {/* Portfolio Slider Section */}
-      <section id="skills" className="bg-background px-6 py-24">
+      <section id="skills" className="bg-background px-6 py-20">
         <div className="max-w-6xl mx-auto">
           <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
             Portfolio
           </span>
-          <h2 className="mt-5 mb-12 font-noto-serif text-4xl leading-tight text-muted sm:text-5xl">
+          <h2 className="mt-5 mb-8 font-noto-serif text-4xl leading-tight text-muted sm:text-5xl">
             Trabalhos Realizados
           </h2>
           <Slider {...sliderSettings}>
-            {carouselImages.map((imgSrc, index) => (
-              <div key={index} className="px-3 outline-none">
+            {carouselImages.map((items) => (
+              <div key={items.id} className="px-3 outline-none relative">
                 <div className="aspect-[4/5] overflow-hidden shadow-lg">
                   <ImageWithFallback
-                    src={imgSrc}
-                    alt={`Trabalho ${index + 1}`}
+                    src={items.img}
+                    alt={items.title}
                     className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                   />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex items-end">
+                  <div className="p-6 text-muted">
+                    <h3 className="text-2xl mb-2 font-noto-serif">
+                      {items.title}
+                    </h3>
+                    <p className="text-muted-foreground font-manrope text-lg">
+                      {items.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -292,8 +373,8 @@ export default function App() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="bg-background px-6 py-24">
-        <div className="mx-auto max-w-4xl border border-border/30 bg-foreground/80 px-8 py-14 sm:px-14">
+      <section id="contact" className="bg-background px-6 py-20">
+        <div className="mx-auto max-w-6xl border border-border/30 bg-foreground/80 px-8 py-14 sm:px-14">
           <div className="text-center">
             <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
               Contato
@@ -306,38 +387,89 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            <a
-              href="mailto:alexssandra.gaetana@email.com"
-              className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 transition-colors hover:text-primary"
-            >
-              <Mail className="h-5 w-5 text-primary" />
-              <span>alegahcamtav@gmail.com</span>
-            </a>
+          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+            <form onSubmit={handleContactSubmit} className="space-y-5">
+              <div>
+                <label htmlFor="name" className="mb-2 block text-sm uppercase tracking-[0.18em] text-zinc-400">
+                  Nome
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  className="w-full border border-zinc-700 bg-background/70 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary"
+                  placeholder="Seu nome"
+                />
+              </div>
 
-            <a
-              href="tel:+15551234567"
-              className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 transition-colors hover:text-primary"
-            >
-              <Phone className="h-5 w-5 text-primary" />
-              <span>(91) 99148-0193</span>
-            </a>
+              <div>
+                <label htmlFor="email" className="mb-2 block text-sm uppercase tracking-[0.18em] text-zinc-400">
+                  E-mail
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  className="w-full border border-zinc-700 bg-background/70 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary"
+                  placeholder="voce@email.com"
+                />
+              </div>
 
-            <div className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 sm:col-span-2">
-              <MapPin className="h-5 w-5 text-primary" />
-              <span>Disponivel para consultorias e atendimentos personalizados</span>
+              <div>
+                <label htmlFor="message" className="mb-2 block text-sm uppercase tracking-[0.18em] text-zinc-400">
+                  Mensagem
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={5}
+                  className="w-full resize-none border border-zinc-700 bg-background/70 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary"
+                  placeholder="Escreva sua mensagem..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
+              >
+                Enviar por e-mail
+              </button>
+            </form>
+
+            <div className="space-y-6">
+              <a
+                href="mailto:alegahcamtav@gmail.com"
+                className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 transition-colors hover:text-primary"
+              >
+                <Mail className="h-5 w-5 text-primary" />
+                <span>alegahcamtav@gmail.com</span>
+              </a>
+
+              <a
+                href="tel:+5591991480193"
+                className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 transition-colors hover:text-primary"
+              >
+                <Phone className="h-5 w-5 text-primary" />
+                <span>(91) 99148-0193</span>
+              </a>
+
+              <div className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300">
+                <MapPin className="h-5 w-5 text-primary" />
+                <span>Belém - PA</span>
+              </div>
+
+              <a
+                href="https://wa.me/5591991480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consultoria."
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
+              >
+                Falar direto no WhatsApp
+              </a>
             </div>
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <a
-              href="https://wa.me/9191480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consultoria."
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
-            >
-              Entrar em contato via WhatsApp
-            </a>
           </div>
         </div>
       </section>
