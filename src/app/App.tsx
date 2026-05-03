@@ -22,6 +22,8 @@ import {
   Star,
   Gem
 } from "lucide-react";
+import { MenuLinks } from "@/components/menu-links";
+import EmailForm from "./components/email-form";
 
 
 export default function App() {
@@ -38,7 +40,7 @@ export default function App() {
   const portfolioItems = [
     {
       image:
-        "https://lh7-rt.googleusercontent.com/docsz/AD_4nXdpgEz-wSH-KETmXIqGUuDOv1bj40rk7Sser6LhGLT2ajTMEJhHKH1_VQdNtwuOdPFlgouVgiodGD3L_3rb4OBR4rl6XLaZAKDySSEahjwvttjI2OJ0QI5abljhNPJYZ-Wm7dMknA10LqLfLG4Mt41cu4LL?key=2R7B61OKkoPXoutft4HHdw",
+        "https://rnews.com.br/wp-content/uploads/2026/02/melhores-perfumes-femininos.webp",
       title: "Perfumaria Designer",
       description:
         "Fragrâncias de marcas renomadas, com abordagem consultiva para identificar o perfume ideal para cada cliente.",
@@ -169,26 +171,12 @@ export default function App() {
     },
   ];
 
-  const handleContactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-    const message = String(formData.get("message") ?? "").trim();
-
-    const subject = encodeURIComponent(`Contato via landing page - ${name}`);
-    const body = encodeURIComponent(
-      `Nome: ${name}\nE-mail: ${email}\n\nMensagem:\n${message}`
-    );
-
-    window.location.href = `mailto:alegahcamtav@gmail.com?subject=${subject}&body=${body}`;
-  };
+ 
 
   return (
     <div className="min-h-screen w-full overflow-auto scroll-smooth bg-background flex flex-col">
       {/* Header Navigation */}
-      <header className="font-noto-serif fixed inset-x-0 top-0 z-50 w-full backdrop-blur-md bg-foreground/80 border-b border-border/30 h-[80px] flex items-center shadow-[0_20px_50px_rgba(0,0,0,0.2)] transition-all duration-500 ease-in-out">
+      <header className="font-noto-serif fixed inset-x-0 top-0 z-50 w-full backdrop-blur-md bg-foreground/80 border-b border-border/30 h-[80px] flex items-center transition-all duration-500 ease-in-out">
         <div className="max-w-6xl w-full mx-auto py-4 max-sm:px-6 flex items-center justify-between">
           <a href="#home" className="text-2xl max-sm:text-base font-noto-serif text-muted uppercase">
             Alexssandra Gaetana
@@ -201,7 +189,7 @@ export default function App() {
           </nav>
           {/* Mobile menu could be implemented here if needed, but keeping it simple for now */}
           <div className="md:hidden flex items-center gap-4">
-            <a href="#contact" className="text-sm font-medium text-primary">Contato</a>
+            <MenuLinks />
           </div>
         </div>
       </header>
@@ -234,7 +222,7 @@ export default function App() {
               </h1>
 
               <p
-                className={`mt-8 max-sm:mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl text-justify transition-all duration-700 delay-150 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
+                className={`mt-8 max-sm:mt-6 max-w-xl text-lg max-sm:text-base  font-manrope leading-relaxed text-muted-foreground sm:text-xl text-justify transition-all duration-700 delay-150 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
               >
                 Transformando sonhos de beleza em realidade através de consultorias personalizadas e conhecimento especializado nas melhores fragrâncias e cosméticos.
               </p>
@@ -255,26 +243,26 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-14 md:grid md:grid-cols-2">
           <div className="relative">
             <div className="absolute -inset-5 rounded-sm bg-gradient-to-br from-primary/15 via-transparent to-transparent blur-2xl" />
-           
-              <ImageWithFallback
-                src={profileImg}
-                alt="Retrato de Alexssandra Gaetana"
-                className="aspect-[4/5] w-full object-cover"
-              />
-          
+
+            <ImageWithFallback
+              src={profileImg}
+              alt="Retrato de Alexssandra Gaetana"
+              className="aspect-[4/5] w-full object-cover"
+            />
+
           </div>
 
           <div className="text-muteds">
             <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
               Sobre Mim
             </span>
-            <h2 className="mt-5 font-noto-serif text-4xl leading-tight text-muted sm:text-5xl">
+            <h2 className="mt-5 font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl text-muted">
               Elegância Invisível,
               <br />
               Presença Memorável
             </h2>
 
-            <p className="mt-8 max-w-xl font-manrope text-lg leading-relaxed text-muted-foreground text-justify">
+            <p className="mt-8 max-w-xl font-manrope text-lg max-sm:text-base leading-relaxed text-muted-foreground text-justify">
               Promotora de vendas especializada em perfumaria e beleza de alto padrão, com mais de 7 anos de experiência no atendimento consultivo e foco em conversão. Possuo formação em Marketing, o que me permite entender o comportamento do cliente e aplicar estratégias que aumentam o engajamento e as vendas. Como maquiadora profissional, agrego conhecimento técnico que potencializa a experiência do cliente e valoriza os produtos. Atuo criando conexões reais entre marca e consumidor, transformando atendimento em resultado.
             </p>
 
@@ -304,7 +292,7 @@ export default function App() {
           <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
             Expertise
           </span>
-          <h2 className="mt-5 font-noto-serif text-4xl leading-tight text-muted sm:text-5xl">
+          <h2 className="mt-5 font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl text-muted">
             Criando experiências excepcionais de beleza
           </h2>
 
@@ -373,8 +361,8 @@ export default function App() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="bg-background px-6 py-20">
-        <div className="mx-auto max-w-6xl border border-border/30 bg-foreground/80 px-8 py-14 sm:px-14">
+      <section id="contact" className="bg-background px-6 py-20 max-h-screen">
+        <div className="mx-auto max-w-6xl border border-border/30 bg-foreground/80 px-8 py-8 sm:px-14">
           <div className="text-center">
             <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
               Contato
@@ -388,56 +376,7 @@ export default function App() {
           </div>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
-            <form onSubmit={handleContactSubmit} className="space-y-5">
-              <div>
-                <label htmlFor="name" className="mb-2 block text-sm uppercase tracking-[0.18em] text-zinc-400">
-                  Nome
-                </label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  className="w-full border border-zinc-700 bg-background/70 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary"
-                  placeholder="Seu nome"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="mb-2 block text-sm uppercase tracking-[0.18em] text-zinc-400">
-                  E-mail
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  className="w-full border border-zinc-700 bg-background/70 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary"
-                  placeholder="voce@email.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="mb-2 block text-sm uppercase tracking-[0.18em] text-zinc-400">
-                  Mensagem
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  className="w-full resize-none border border-zinc-700 bg-background/70 px-4 py-3 text-zinc-100 outline-none transition-colors focus:border-primary"
-                  placeholder="Escreva sua mensagem..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
-              >
-                Enviar por e-mail
-              </button>
-            </form>
+            <EmailForm />
 
             <div className="space-y-6">
               <a
