@@ -20,10 +20,14 @@ import {
   Award,
   Briefcase,
   Star,
-  Gem
+  Gem,
+  Zap
 } from "lucide-react";
 import { MenuLinks } from "@/components/menu-links";
 import EmailForm from "./components/email-form";
+import { FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Card } from "./components/ui/card";
+import { CarouselPortfolio } from "./components/carousel-portfolio";
 
 
 export default function App() {
@@ -171,7 +175,7 @@ export default function App() {
     },
   ];
 
- 
+
 
   return (
     <div className="min-h-screen w-full overflow-auto scroll-smooth bg-background flex flex-col">
@@ -197,19 +201,19 @@ export default function App() {
       {/* Hero Section */}
       <section
         id="home"
-        className="relative min-h-screen overflow-hidden lg:pt-20 "
+        className="relative flex min-h-[100dvh] flex-col overflow-hidden lg:pt-20"
       >
         <img
           src={img6}
           alt="Alexssandra Gaetana"
-          className="absolute inset-0 h-full w-full object-cover max-sm:-mt-20 lg:pl-[12%]"
+          className="absolute inset-0 h-full w-full object-cover object-[center_22%] lg:object-center lg:pl-[12%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background/80 via-background/50 to-background/5" />
 
         <div
-          className={`relative z-10 flex min-h-screen items-center max-sm:items-end max-sm:pb-28 px-6 sm:px-10 transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}
+          className={`relative z-10 flex min-h-0 flex-1 flex-row items-center max-sm:items-end max-sm:pb-28 px-6 sm:px-10 transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}
         >
           <div className="mx-auto w-full max-w-6xl">
             <div className="max-w-3xl text-left text-muted">
@@ -326,95 +330,93 @@ export default function App() {
       </section>
 
       {/* Portfolio Slider Section */}
-      <section id="skills" className="bg-background px-6 py-20">
+      <section id="skills" className="bg-background px-6 py-20 h-full max-h-screen">
         <div className="max-w-6xl mx-auto">
           <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
             Portfolio
           </span>
-          <h2 className="mt-5 mb-8 font-noto-serif text-4xl leading-tight text-muted sm:text-5xl">
+          <h2 className="mt-5 mb-8 font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl text-muted">
             Trabalhos Realizados
           </h2>
-          <Slider {...sliderSettings}>
-            {carouselImages.map((items) => (
-              <div key={items.id} className="px-3 outline-none relative">
-                <div className="aspect-[4/5] overflow-hidden shadow-lg">
-                  <ImageWithFallback
-                    src={items.img}
-                    alt={items.title}
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent flex items-end">
-                  <div className="p-6 text-muted">
-                    <h3 className="text-2xl mb-2 font-noto-serif">
-                      {items.title}
-                    </h3>
-                    <p className="text-muted-foreground font-manrope text-lg">
-                      {items.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </Slider>
+          <CarouselPortfolio carouselImages={carouselImages}/>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="bg-background px-6 py-20 max-h-screen">
-        <div className="mx-auto max-w-6xl border border-border/30 bg-foreground/80 px-8 py-8 sm:px-14">
+      <section id="contact" className="bg-background py-14 max-sm:px-5">
+        <div className="mx-auto max-w-6xl flex-1 py-8">
           <div className="text-center">
             <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
               Contato
             </span>
-            <h2 className="mt-5 font-noto-serif text-4xl leading-tight text-muted sm:text-5xl">
-              Vamos Conversar
+            <h2 className="mt-5 font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl text-muted">
+              Vamos impsulsionar as suas vendas
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-base text-zinc-400 sm:text-lg">
-              Pronta para descobrir sua fragrancia perfeita ou criar uma experiencia de beleza exclusiva.
+            <p className="mx-auto mt-6 font-manrope max-w-2xl text-base text-muted-foreground sm:text-lg">
+              Entre em contato para agendar uma promotoria de vendas ou saber mais sobre nossos serviços.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-10 lg:grid-cols-2">
+          <div className="mt-8 grid gap-10 lg:grid-cols-2">
             <EmailForm />
 
-            <div className="space-y-6">
-              <a
-                href="mailto:alegahcamtav@gmail.com"
-                className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 transition-colors hover:text-primary"
-              >
-                <Mail className="h-5 w-5 text-primary" />
-                <span>alegahcamtav@gmail.com</span>
-              </a>
+            <div className="space-y-10">
+              <Card className="rounded-none border border-border/30 bg-foreground/80 p-6">
+                <div className="space-y-5">
+                  <div className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-primary" />
+                    <span className="uppercase tracking-[0.18em] text-muted">Atendimento Rápido</span>
+                  </div>
+                  <FieldLabel
+                    htmlFor="contact-name"
+                    className="block text-sm  tracking-[0.18em] text-muted-foreground"
+                  >
+                    Prefere falar direto?
+                  </FieldLabel>
+                  <a
+                    href="https://wa.me/5591991480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consultoria."
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
+                  >
+                    Falar agora no WhatsApp
+                  </a>
+                  <FieldDescription className="text-muted-foreground">
+                    Resposta rápida em horário comercial
+                  </FieldDescription>
 
-              <a
-                href="tel:+5591991480193"
-                className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300 transition-colors hover:text-primary"
-              >
-                <Phone className="h-5 w-5 text-primary" />
-                <span>(91) 99148-0193</span>
-              </a>
+                </div>
+              </Card>
 
-              <div className="flex items-center gap-3 border-b border-zinc-800 pb-4 text-zinc-300">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>Belém - PA</span>
-              </div>
+              <Card className="rounded-none border border-border/30 bg-foreground/80 p-6">
+                <div className="space-y-5">
+                  <div className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-primary" />
+                    <span className="uppercase tracking-[0.18em] text-muted">Outros Contatos</span>
+                  </div>
+                  <a className="flex items-center gap-3 border-b border-border pb-4 text-muted transition-colors hover:text-primary max-sm:text-sm">
+                    <Mail className="h-5 w-5 text-primary" />
+                    <span>alegahcamtav@gmail.com</span>
+                  </a>
 
-              <a
-                href="https://wa.me/5591991480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consultoria."
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
-              >
-                Falar direto no WhatsApp
-              </a>
+                  <p className="flex items-center gap-3 border-b border-border pb-4 text-muted transition-colors hover:text-primary max-sm:text-sm">
+                    <Phone className="h-5 w-5 text-primary" />
+                    <span>(91) 99148-0193</span>
+                  </p>
+
+                  <p className="flex items-center gap-3 border-b border-border pb-4 text-muted max-sm:text-sm">
+                    <MapPin className="h-5 w-5 text-primary" />
+                    <span>Av. Roberto Camelier, 1517, Jurunas, Belém - PA</span>
+                  </p>
+                </div>
+              </Card>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-800 bg-background px-6 py-10">
+      <footer className="mt-auto w-full shrink-0 border-t border-border/30 bg-background px-6 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <p className="font-noto-serif text-sm uppercase tracking-[0.2em] text-muted">
             Alexssandra Gaetana
