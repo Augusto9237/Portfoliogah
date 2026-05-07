@@ -182,16 +182,16 @@ export default function App() {
       >
         <div className="absolute inset-0 grid grid-cols-2 max-sm:grid-cols-1">
           <div className="bg-background flex-1 max-sm:hidden" />
-          <div className="relative flex-1">
+          <div className="relative flex-1 overflow-hidden">
             <img
               src={img6}
               alt="Alexssandra Gaetana"
-              className="w-full h-full object-cover object-[center_22%] lg:object-center "
+              className="w-full h-full object-cover object-[center_22%] scale-125 lg:object-center "
             />
-            <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/20 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
             <div className="absolute -inset-5 rounded-sm bg-gradient-to-br from-background/15 via-transparent to-transparent blur-2xl" />
-            <div className="absolute size-[500px] top-0 right-0 rounded-full bg-gradient-to-bl from-primary/80 via-transparent to-transparent blur-2xl mix-blend-hard-light" />
+            <div className="absolute size-[500px] lg:[800px] top-0 right-0 rounded-full bg-gradient-to-bl from-primary/80 via-transparent to-transparent blur-2xl mix-blend-overlay" />
           </div>
         </div>
         <div
@@ -300,7 +300,7 @@ export default function App() {
                   />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent flex items-end">
-                  <div className="p-6 max-sm:p-3 text-muted">
+                  <div className="p-6 max-sm:p-3 text-muted text-left">
                     <h3 className="text-2xl max-sm:text-base mb-2 font-noto-serif">
                       {item.title}
                     </h3>
@@ -327,6 +327,7 @@ export default function App() {
           <CarouselPortfolio carouselImages={carouselImages} />
         </div>
       </section>
+
 
       {/* Contact Section */}
       <section id="contact" className="bg-background py-14 max-sm:px-5">
