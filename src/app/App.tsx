@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import profileImg from "../imports/Foto_de_Augusto_Sousa.jpg";
-import img8 from "../imports/Foto_de_Augusto_Sousa_(8).jpg";
-import img6 from "../imports/Foto_de_Augusto_Sousa_(6).jpg";
-import img5 from "../imports/Foto_de_Augusto_Sousa_(5).jpg";
-import img4 from "../imports/Foto_de_Augusto_Sousa_(4).jpg";
-import img3 from "../imports/Foto_de_Augusto_Sousa_(3).jpg";
-import img2 from "../imports/Foto_de_Augusto_Sousa_(2).jpg";
-import img1 from "../imports/Foto_de_Augusto_Sousa_(1).jpg";
-import imgBase1 from "../imports/Foto_de_Augusto_Sousa-1.jpg";
+import profileImg from "../assets/Foto_de_Augusto_Sousa.jpg";
+import img8 from "../assets/Foto_de_Augusto_Sousa_(8).jpg";
+import img6 from "../assets/Foto_de_Augusto_Sousa_(6).jpg";
+import img5 from "../assets/Foto_de_Augusto_Sousa_(5).jpg";
+import img4 from "../assets/Foto_de_Augusto_Sousa_(4).jpg";
+import img3 from "../assets/Foto_de_Augusto_Sousa_(3).jpg";
+import img2 from "../assets/Foto_de_Augusto_Sousa_(2).jpg";
+import img1 from "../assets/Foto_de_Augusto_Sousa_(1).jpg";
+import imgBase1 from "../assets/Foto_de_Augusto_Sousa-1.jpg";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -180,7 +180,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full overflow-auto scroll-smooth bg-background flex flex-col">
       {/* Header Navigation */}
-      <header className="font-noto-serif fixed inset-x-0 top-0 z-50 w-full backdrop-blur-md bg-foreground/80 border-b border-border/30 h-[80px] flex items-center transition-all duration-500 ease-in-out">
+      <header className="font-noto-serif fixed inset-x-0 top-0 z-50 w-full backdrop-blur-md bg-foreground/80 border-b border-border/30 h-[80px] max-sm:h-[60px] flex items-center transition-all duration-500 ease-in-out">
         <div className="max-w-6xl w-full mx-auto py-4 max-sm:px-6 flex items-center justify-between">
           <a href="#home" className="text-2xl max-sm:text-base font-noto-serif text-muted uppercase">
             Alexssandra Gaetana
@@ -213,10 +213,10 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background/80 via-background/50 to-background/5" />
 
         <div
-          className={`relative z-10 flex min-h-0 flex-1 flex-row items-center max-sm:items-end max-sm:pb-28 px-6 sm:px-10 transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}
+          className={`relative z-10 flex min-h-0 flex-1 flex-row items-center max-sm:items-end max-sm:pb-20 px-6 sm:px-10 transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}
         >
           <div className="mx-auto w-full max-w-6xl">
-            <div className="max-w-3xl text-left text-muted">
+            <div className="max-w-3xl text-left text-muted space-y-8 max-sm:space-y-6">
               <h1
                 className={`font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
               >
@@ -226,14 +226,14 @@ export default function App() {
               </h1>
 
               <p
-                className={`mt-8 max-sm:mt-6 max-w-xl text-lg max-sm:text-base  font-manrope leading-relaxed text-muted-foreground sm:text-xl text-justify transition-all duration-700 delay-150 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
+                className={`max-w-xl text-lg max-sm:text-base  font-manrope leading-relaxed text-muted-foreground sm:text-xl text-justify transition-all duration-700 delay-150 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
               >
                 Transformando sonhos de beleza em realidade através de consultorias personalizadas e conhecimento especializado nas melhores fragrâncias e cosméticos.
               </p>
 
               <a
                 href="#contact"
-                className={`mt-8 max-sm:mt-6 max-sm:w-full max-sm:text-center max-sm:flex max-sm:justify-center inline-flex items-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-4 text-sm font-semibold uppercase tracking-[0.2em] text-background hover:bg-amber-400 transition-all duration-700 delay-300 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
+                className={`max-sm:w-full max-sm:text-center max-sm:flex max-sm:justify-center inline-flex items-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 max-sm:py-2 text-sm font-semibold uppercase tracking-[0.2em] text-background hover:bg-amber-400 transition-all duration-700 delay-300 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
               >
                 Entre em Contato
               </a>
@@ -379,7 +379,7 @@ export default function App() {
                     rel="noreferrer"
                     className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
                   >
-                    Falar agora no WhatsApp
+                    Falar no WhatsApp
                   </a>
                   <FieldDescription className="text-muted-foreground">
                     Resposta rápida em horário comercial

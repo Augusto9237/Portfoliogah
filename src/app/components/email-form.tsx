@@ -1,117 +1,168 @@
-﻿import { useForm } from "react-hook-form";
+﻿import { Controller, Resolver, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-import { FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
+import { Mail } from "lucide-react";
 
 const CONTACT_EMAIL = "alegahcamtav@gmail.com";
 
-const contactSchema = z.object({
-  nome: z.string().min(2, "Informe seu nome."),
-  email: z.string().email("E-mail inválido."),
-  mensagem: z.string().min(10, "Escreva uma mensagem com pelo menos 10 caracteres."),
-});
+const formSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Informe pelo menos 2 caracteres.")
+    .max(120, "O nome não pode exceder 120 caracteres."),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Informe seu e-mail.")
+    .email("Informe um e-mail válido."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "A mensagem deve ter pelo menos 10 caracteres.")
+    .max(4000, "A mensagem não pode exceder 4000 caracteres."),
+})
 
-type ContactValues = z.infer<typeof contactSchema>;
+type ContactValues = z.infer<typeof formSchema>;
+type FormValues = z.infer<typeof formSchema>
+
+const formResolver = zodResolver(
+  formSchema as unknown as Parameters<typeof zodResolver>[0]
+) as unknown as Resolver<FormValues>
 
 export default function EmailForm() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<ContactValues>({
-    resolver: zodResolver(contactSchema),
-    defaultValues: { nome: "", email: "", mensagem: "" },
-  });
+  const form = useForm<FormValues>({
+    resolver: formResolver,
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+    mode: "onTouched",
+  })
+
 
   function onSubmit(values: ContactValues) {
     const subject = encodeURIComponent(
-      `Contato pelo portfólio — ${values.nome}`,
+      `Contato pelo portfólio — ${values.name}`,
     );
     const body = encodeURIComponent(
-      `Nome: ${values.nome}\nE-mail: ${values.email}\n\n${values.mensagem}`,
+      `Nome: ${values.name}\nE-mail: ${values.email}\n\n${values.message}`,
     );
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    reset();
   }
 
   return (
-    <Card className="rounded-none border border-border/30 bg-foreground/80 p-6">
+     <Card className="rounded-none border border-border/30 bg-foreground/80 p-6">
       <form
+        onSubmit={form.handleSubmit(onSubmit)}
         className="space-y-5"
-        onSubmit={handleSubmit(onSubmit)}
         noValidate
       >
-        <div className="space-y-2">
-          <FieldLabel htmlFor="contato-nome" className="text-muted-foreground">
-            Nome
-          </FieldLabel>
-          <Input
-            id="contato-nome"
-            autoComplete="name"
-            aria-invalid={Boolean(errors.nome)}
-            className="rounded-none border-border/40 bg-background/50"
-            {...register("nome")}
-          />
-          {errors.nome ? (
-            <FieldDescription className="text-destructive">
-              {errors.nome.message}
-            </FieldDescription>
-          ) : null}
+        <div className="flex items-center gap-2">
+          <Mail className="h-5 w-5 text-primary" />
+          <span className="uppercase tracking-[0.18em] text-muted">Envie uma mensagem</span>
         </div>
+        <FieldGroup className="gap-5">
+          <Controller
+            name="name"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel
+                  htmlFor="contact-name"
+                  className="mb-2 block text-sm  tracking-[0.18em] text-muted-foreground"
+                >
+                  Nome
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="contact-name"
+                  type="text"
+                  autoComplete="name"
+                  aria-invalid={fieldState.invalid}
+                  className="border border-border"
+                  placeholder="Seu nome"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-        <div className="space-y-2">
-          <FieldLabel htmlFor="contato-email" className="text-muted-foreground">
-            E-mail
-          </FieldLabel>
-          <Input
-            id="contato-email"
-            type="email"
-            autoComplete="email"
-            aria-invalid={Boolean(errors.email)}
-            className="rounded-none border-border/40 bg-background/50"
-            {...register("email")}
+          <Controller
+            name="email"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel
+                  htmlFor="contact-email"
+                  className="mb-2 block text-sm  tracking-[0.18em] text-muted-foreground"
+                >
+                  E-mail
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="contact-email"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  aria-invalid={fieldState.invalid}
+                  className="border border-border"
+                  placeholder="voce@email.com"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
           />
-          {errors.email ? (
-            <FieldDescription className="text-destructive">
-              {errors.email.message}
-            </FieldDescription>
-          ) : null}
-        </div>
 
-        <div className="space-y-2">
-          <FieldLabel htmlFor="contato-mensagem" className="text-muted-foreground">
-            Mensagem
-          </FieldLabel>
-          <Textarea
-            id="contato-mensagem"
-            rows={5}
-            aria-invalid={Boolean(errors.mensagem)}
-            className="rounded-none border-border/40 bg-background/50 min-h-[120px]"
-            {...register("mensagem")}
+          <Controller
+            name="message"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel
+                  htmlFor="contact-message"
+                  className="mb-2 block text-sm  tracking-[0.18em] text-muted-foreground"
+                >
+                  Mensagem
+                </FieldLabel>
+                <Textarea
+                  {...field}
+                  id="contact-message"
+                  rows={5}
+                  aria-invalid={fieldState.invalid}
+                  className="border border-border"
+                  placeholder="Escreva sua mensagem..."
+                />
+                <FieldDescription className="tabular-nums text-muted-foreground">
+                  {field.value.length}/4000 caracteres
+                </FieldDescription>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
           />
-          {errors.mensagem ? (
-            <FieldDescription className="text-destructive">
-              {errors.mensagem.message}
-            </FieldDescription>
-          ) : null}
-        </div>
+        </FieldGroup>
+
 
         <Button
           type="submit"
-          className="w-full rounded-none bg-gradient-to-r from-primary to-primary-foreground uppercase tracking-[0.2em] text-background hover:bg-amber-400"
+          disabled={form.formState.isSubmitting}
+          className="inline-flex h-auto w-full items-center justify-center rounded-none bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400 disabled:opacity-60"
         >
-          Enviar mensagem
+          {form.formState.isSubmitting ? "Enviando…" : "Enviar por e-mail"}
         </Button>
-
-        <FieldDescription className="text-muted-foreground text-center">
-          Abre o aplicativo de e-mail do seu dispositivo para concluir o envio.
-        </FieldDescription>
       </form>
     </Card>
   );
