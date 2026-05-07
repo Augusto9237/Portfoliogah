@@ -159,7 +159,7 @@ export default function EmailForm() {
         <Button
           type="submit"
           disabled={form.formState.isSubmitting}
-          className="inline-flex h-auto w-full items-center justify-center rounded-none bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400 disabled:opacity-60"
+          className="inline-flex h-auto w-full items-center justify-center rounded-none bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 max-sm:py-2  text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400 disabled:opacity-60"
         >
           {form.formState.isSubmitting ? "Enviando…" : "Enviar por e-mail"}
         </Button>

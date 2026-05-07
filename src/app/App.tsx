@@ -28,6 +28,7 @@ import EmailForm from "./components/email-form";
 import { FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Card } from "./components/ui/card";
 import { CarouselPortfolio } from "./components/carousel-portfolio";
+import { cn } from "@/lib/utils";
 
 
 export default function App() {
@@ -186,10 +187,18 @@ export default function App() {
             Alexssandra Gaetana
           </a>
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#about" className="text-base  uppercase text-muted-foreground hover:text-muted transition-colors">Sobre Mim</a>
-            <a href="#expertise" className="text-base  uppercase text-muted-foreground hover:text-muted transition-colors">Expertise</a>
-            <a href="#skills" className="text-base  uppercase text-muted-foreground hover:text-muted transition-colors">Portfólio</a>
-            <a href="#contact" className="text-base  uppercase text-muted-foreground hover:text-muted transition-colors">Contato</a>
+            <a href="#about" className={cn("text-base  uppercase text-muted-foreground hover:text-muted transition-colors")}>
+              Sobre Mim
+            </a>
+            <a href="#expertise" className={cn("text-base  uppercase text-muted-foreground hover:text-muted transition-colors")}>
+              Expertise
+            </a>
+            <a href="#skills" className={cn("text-base  uppercase text-muted-foreground hover:text-muted transition-colors")}>
+              Portfólio
+            </a>
+            <a href="#contact" className={cn("text-base  uppercase text-muted-foreground hover:text-muted transition-colors")}>
+              Contato
+            </a>
           </nav>
           {/* Mobile menu could be implemented here if needed, but keeping it simple for now */}
           <div className="md:hidden flex items-center gap-4">
@@ -256,7 +265,7 @@ export default function App() {
 
           </div>
 
-          <div className="text-muteds">
+          <div className="text-muted">
             <span className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">
               Sobre Mim
             </span>
@@ -266,7 +275,7 @@ export default function App() {
               Presença Memorável
             </h2>
 
-            <p className="mt-8 max-w-xl font-manrope text-lg max-sm:text-base leading-relaxed text-muted-foreground text-justify">
+            <p className="mt-8 max-sm:mt-6 max-w-xl font-manrope text-lg max-sm:text-base leading-relaxed text-muted-foreground text-justify">
               Promotora de vendas especializada em perfumaria e beleza de alto padrão, com mais de 7 anos de experiência no atendimento consultivo e foco em conversão. Possuo formação em Marketing, o que me permite entender o comportamento do cliente e aplicar estratégias que aumentam o engajamento e as vendas. Como maquiadora profissional, agrego conhecimento técnico que potencializa a experiência do cliente e valoriza os produtos. Atuo criando conexões reais entre marca e consumidor, transformando atendimento em resultado.
             </p>
 
@@ -300,7 +309,7 @@ export default function App() {
             Criando experiências excepcionais de beleza
           </h2>
 
-          <div className="grid md:grid-cols-2 gap-8 mt-8">
+          <div className="grid md:grid-cols-2 gap-8 max-sm:gap-6 mt-8 max-sm:mt-6">
             {portfolioItems.map((item, index) => (
               <div
                 key={index}
@@ -357,10 +366,10 @@ export default function App() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-2">
+          <div className="mt-8 max-sm:mt-6 grid gap-10 max-sm:gap-6 lg:grid-cols-2">
             <EmailForm />
 
-            <div className="space-y-10">
+            <div className="space-y-10 max-sm:space-y-6">
               <Card className="rounded-none border border-border/30 bg-foreground/80 p-6">
                 <div className="space-y-5">
                   <div className="flex items-center gap-2">
@@ -377,7 +386,7 @@ export default function App() {
                     href="https://wa.me/5591991480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consultoria."
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
+                    className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 max-sm:py-2  text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"
                   >
                     Falar no WhatsApp
                   </a>
