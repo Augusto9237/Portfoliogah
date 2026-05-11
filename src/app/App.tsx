@@ -1,14 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ImageWithFallback } from "./components/figma/ImageWithFallback";
-import profileImg from "../assets/Foto_de_Augusto_Sousa.jpg";
-import img8 from "../assets/Foto_de_Augusto_Sousa_(8).jpg";
-import img6 from "../assets/Foto_de_Augusto_Sousa_(6).jpg";
-import img5 from "../assets/Foto_de_Augusto_Sousa_(5).jpg";
-import img4 from "../assets/Foto_de_Augusto_Sousa_(4).jpg";
-import img3 from "../assets/Foto_de_Augusto_Sousa_(3).jpg";
-import img2 from "../assets/Foto_de_Augusto_Sousa_(2).jpg";
-import img1 from "../assets/Foto_de_Augusto_Sousa_(1).jpg";
-import imgBase1 from "../assets/Foto_de_Augusto_Sousa-1.jpg";
+
 
 import {
   Mail,
@@ -29,6 +21,8 @@ import { CarouselPortfolio } from "./components/carousel-portfolio";
 import { cn } from "@/lib/utils";
 import  HomePage from "@/pages/home";
 import AboutPage from "@/pages/about";
+import ExpertisePage from "@/pages/expertise";
+import PortfolioPage from "@/pages/portfolio";
 
 
 export default function App() {
@@ -42,87 +36,8 @@ export default function App() {
     return () => cancelAnimationFrame(frameId);
   }, []);
 
-  const portfolioItems = [
-    {
-      image:
-        "https://rnews.com.br/wp-content/uploads/2026/02/melhores-perfumes-femininos.webp",
-      title: "Perfumaria Designer",
-      description:
-        "Fragrâncias de marcas renomadas, com abordagem consultiva para identificar o perfume ideal para cada cliente.",
-    },
-    {
-      image:
-        "https://images.tcdn.com.br/img/img_prod/1101389/perfume_arabe_masculino_sultan_al_lail_al_wataniah_eau_de_parfum_100ml_1659_2_e966bb9a3043916f0009516a20b64aff.jpeg",
-      title: "Perfumaria Árabe",
-      description:
-        "Linhas exclusivas e intensas, com foco em notas marcantes e experiência olfativa sofisticada.",
-    },
-    {
-      image:
-        "https://www.dior.com/on/demandware.static/-/Library-Sites-DiorSharedLibrary/default/dwc804892b/images/beauty/03-SKINCARE/2024/PRESTIGE-LES-NECTARS-DE-ROSE/E100000027_E02_GHC.jpg",
-      title: "Skincare",
-      description:
-        "Cuidados com a pele orientados por tipo e necessidade, promovendo saúde, tratamento e bem-estar.",
-    },
-    {
-      image:
-        "https://i0.wp.com/thenewburygirl.com/wp-content/uploads/2020/01/The-Ultimate-List-of-Celebrity-Makeup-Brands-Celebrity-Beauty-Brands-Fenty-Beauty-Flower-Beauty-KKW-Beauty-Kylie-Cosmetics-9.jpg?resize=3554%2C2843&ssl=1",
-      title: "Maquiagem",
-      description:
-        "Seleção de cosméticos com demonstração prática, valorizando a beleza e elevando a experiência de compra.",
-    },
-  ];
 
-  const carouselImages = [
-    {
-      id: 1,
-      img: img8,
-      title: "Imagem 8",
-      description: "Descrição da imagem 8",
-    },
-    {
-      id: 2,
-      img: img6,
-      title: "Imagem 6",
-      description: "Descrição da imagem 6",
-    },
-    {
-      id: 3,
-      img: img5,
-      title: "Imagem 5",
-      description: "Descrição da imagem 5",
-    },
-    {
-      id: 4,
-      img: img4,
-      title: "Imagem 4",
-      description: "Descrição da imagem 4",
-    },
-    {
-      id: 5,
-      img: img3,
-      title: "Imagem 3",
-      description: "Descrição da imagem 3",
-    },
-    {
-      id: 6,
-      img: img2,
-      title: "Imagem 2",
-      description: "Descrição da imagem 2",
-    },
-    {
-      id: 7,
-      img: img1,
-      title: "Imagem 1",
-      description: "Descrição da imagem 1",
-    },
-    {
-      id: 8,
-      img: imgBase1,
-      title: "Imagem Base 1",
-      description: "Descrição da imagem base 1",
-    },
-  ];
+  
 
 
 
@@ -161,58 +76,11 @@ export default function App() {
       {/* About Section */}
       <AboutPage/>
      
-
       {/* Portfolio Gallery */}
-      <section id="expertise" className="bg-background min-h-[100vh] lg:max-h-[100vh] px-6 py-20">
-        <div className="max-w-6xl mx-auto text-center">
-          <span className="font-manrope text-sm max-sm:text-xs uppercase tracking-[0.35em] text-primary">
-            Expertise
-          </span>
-          <h2 className="mt-5 font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl text-muted">
-            Criando experiências excepcionais de beleza
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8 max-sm:gap-6 mt-8 max-sm:mt-6">
-            {portfolioItems.map((item, index) => (
-              <div
-                key={index}
-                className="group relative overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-border"
-              >
-                <div className="aspect-[5/3] overflow-hidden">
-                  <ImageWithFallback
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent flex items-end">
-                  <div className="p-6 max-sm:p-3 text-muted text-left">
-                    <h3 className="text-2xl max-sm:text-base mb-2 font-noto-serif">
-                      {item.title}
-                    </h3>
-                    <p className="text-muted-foreground font-manrope text-lg max-sm:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ExpertisePage/>
 
       {/* Portfolio Slider Section */}
-      <section id="skills" className="bg-background px-6 py-20 h-full max-h-[100dvh] min-h-screen">
-        <div className="max-w-6xl mx-auto text-center">
-          <span className="font-manrope text-sm max-sm:text-xs uppercase tracking-[0.35em] text-primary">
-            Portfólio
-          </span>
-          <h2 className="mt-5 mb-8 font-noto-serif text-2xl leading-tight sm:text-4xl lg:text-5xl text-muted">
-            Trabalhos Realizados
-          </h2>
-          <CarouselPortfolio carouselImages={carouselImages} />
-        </div>
-      </section>
+      <PortfolioPage/>
 
 
       {/* Contact Section */}
@@ -247,7 +115,7 @@ export default function App() {
                     Prefere falar direto?
                   </FieldLabel>
                   <a
-                    href="https://wa.me/5591991480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consultoria."
+                    href="https://wa.me/5591991480193?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20promotoria."
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex w-full items-center justify-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 max-sm:py-2  text-sm font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-amber-400"

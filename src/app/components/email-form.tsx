@@ -48,14 +48,24 @@ export default function EmailForm() {
   })
 
 
-  function onSubmit(values: ContactValues) {
-    const subject = encodeURIComponent(
-      `Contato pelo portfólio — ${values.name}`,
-    );
-    const body = encodeURIComponent(
-      `Nome: ${values.name}\nE-mail: ${values.email}\n\n${values.message}`,
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  async function onSubmit(values: FormValues) {
+    const formData = new FormData()
+    formData.append("access_key", import.meta.env.ACESS_KEY)
+    formData.append("name", values.name)
+    formData.append("email", values.email)
+    formData.append("message", values.message)
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      })
+
+      const data = (await response.json()) as { success?: boolean }
+      return data
+    } catch {
+      console.log("error")
+    }
   }
 
   return (

@@ -1,11 +1,8 @@
-
 import AutoScroll from "embla-carousel-auto-scroll"
 import {
     Carousel,
     CarouselContent,
     CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
 } from "@/components/ui/carousel"
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
@@ -34,10 +31,10 @@ export function CarouselPortfolio({ carouselImages }: CarouselPortfolioProps) {
             }}
 
         >
-            <CarouselContent className="gap-3">
+            <CarouselContent className="flex-1 h-full">
                 {carouselImages.map((items) => (
-                    <CarouselItem key={items.id} className="sm:basis-1/2 ">
-                        <div key={items.id} className="outline-none relative border border-border/30">
+                    <CarouselItem key={items.id} className="sm:basis-1/2 lg:basis-">
+                        <div key={items.id} className="outline-none relative border border-border/30@">
                             <div className="overflow-hidden shadow-lg">
                                 <ImageWithFallback
                                     src={items.img}
