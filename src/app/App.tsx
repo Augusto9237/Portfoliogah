@@ -27,6 +27,8 @@ import { FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Card } from "./components/ui/card";
 import { CarouselPortfolio } from "./components/carousel-portfolio";
 import { cn } from "@/lib/utils";
+import  HomePage from "@/pages/home";
+import AboutPage from "@/pages/about";
 
 
 export default function App() {
@@ -123,28 +125,6 @@ export default function App() {
   ];
 
 
-  const specializations = [
-    {
-      icon: Gem,
-      title: "Atendimento consultivo",
-      description:
-        "Especialista em marcas de perfumes e cosméticos de luxo",
-    },
-    {
-      icon: Star,
-      title: "Experiência premium",
-      description:
-        "Construindo relacionamentos duradouros com clientes exigentes",
-    },
-    {
-      icon: Target,
-      title: "Foco em resultado",
-      description:
-        "Desempenho consistente com histórico comprovado",
-    },
-  ];
-
-
 
   return (
     <div className="min-h-screen w-full overflow-auto scroll-smooth bg-background flex flex-col">
@@ -176,105 +156,11 @@ export default function App() {
       </header>
 
       {/* Hero Section */}
-      <section
-        id="home"
-        className="relative flex min-h-[100vh] max-h-[100vh] overflow-hidden lg:pt-20"
-      >
-        <div className="absolute inset-0 grid grid-cols-2 max-sm:grid-cols-1">
-          <div className="bg-background flex-1 max-sm:hidden" />
-          <div className="relative flex-1 overflow-hidden">
-            <img
-              src={img6}
-              alt="Alexssandra Gaetana"
-              className="w-full h-full object-cover object-[center_22%] scale-125 lg:object-center "
-            />
-            <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/20 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r max-sm:bg-gradient-to-t from-background via-background/40 to-transparent" />
-            <div className="absolute -inset-5 rounded-sm bg-gradient-to-br from-background/15 via-transparent to-transparent blur-2xl" />
-            <div className="absolute size-[500px] lg:[800px] top-0 right-0 rounded-full bg-gradient-to-bl from-primary/80 via-transparent to-transparent blur-2xl mix-blend-overlay" />
-          </div>
-        </div>
-        <div
-          className={`relative z-10 flex min-h-0 flex-1 flex-row items-center max-sm:items-end max-sm:pb-20 px-6 sm:px-10 transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-12 opacity-0"}`}
-        >
-          <div className="mx-auto w-full max-w-6xl">
-            <div className="max-lg:max-w-sm text-left text-muted space-y-8 max-sm:space-y-6">
-              <span className="font-manrope text-sm max-sm:text-xs uppercase tracking-[0.35em] text-primary">
-                Promotora de vendas
-              </span>
-
-              <h1 className={`font-noto-serif mt-5 text-2xl sm:text-5xl lg:text-6xl transition-all duration-700 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}>
-                Elegância que
-                <span className="block text-primary">
-                  conecta marcas
-                </span>
-                e pessoas
-              </h1>
-
-              <p
-                className={`max-w-xl text-lg max-sm:text-base  font-manrope leading-relaxed text-muted-foreground sm:text-xl text-justify transition-all duration-700 delay-150 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
-              >
-                Experiências premium em perfumaria e beleza para elevar a
-                presença da sua marca no ponto de venda.
-              </p>
-
-              <a
-                href="#contact"
-                className={`max-sm:w-full max-sm:text-center max-sm:flex max-sm:justify-center inline-flex items-center bg-gradient-to-r from-primary to-primary-foreground px-8 py-3 max-sm:py-2 text-sm font-semibold uppercase tracking-[0.2em] text-background hover:bg-amber-400 transition-all duration-700 delay-300 ease-out ${isHeroVisible ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"}`}
-              >
-                Entre em Contato
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomePage/>
 
       {/* About Section */}
-      <section id="about" className="flex min-h-[100dvh] bg-background px-6 pt-20">
-        <div className="mx-auto max-w-6xl flex-1 items-center gap-10 grid md:grid-cols-2">
-          <div className="relative flex-1">
-            <div className="absolute -inset-5 rounded-sm bg-gradient-to-br from-primary/15 via-transparent to-transparent blur-2xl" />
-
-            <ImageWithFallback
-              src={profileImg}
-              alt="Retrato de Alexssandra Gaetana"
-              className="h-full w-full object-cover border border-border"
-            />
-
-          </div>
-
-          <div className="text-muted">
-            <span className="font-manrope text-sm max-sm:text-xs uppercase tracking-[0.35em] text-primary">
-              Sobre Mim
-            </span>
-            <h2 className="font-noto-serif font-noto-serif mt-5 text-2xl sm:text-5xl lg:text-6xl leading-tight text-muted">
-              Presença que inspira,
-              <br />
-              resultados que permanecem.
-            </h2>
-
-            <p className="mt-8 max-sm:mt-6 max-w-xl font-manrope text-lg max-sm:text-base leading-relaxed text-muted-foreground text-justify">
-              Promotora de vendas especializada em perfumaria e beleza de alto padrão, com mais de 7 anos de experiência no atendimento consultivo e foco em conversão. Possuo formação em Marketing, o que me permite entender o comportamento do cliente e aplicar estratégias que aumentam o engajamento e as vendas. Como maquiadora profissional, agrego conhecimento técnico que potencializa a experiência do cliente e valoriza os produtos. Atuo criando conexões reais entre marca e consumidor, transformando atendimento em resultado.
-            </p>
-
-            <div className="mt-10 grid max-w-lg grid-cols-3 max-sm:grid-cols-2 gap-4">
-              {specializations.map((spec, index) => {
-                const Icon = spec.icon;
-                return (
-                  <div key={index} className="flex gap-2 items-center">
-                    <div className="w-10 h-10 min-w-10 bg-primary rounded-full flex items-center justify-center">
-                      <Icon className="size-5 text-secondary" />
-                    </div>
-                    <p className="font-manrope text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                      {spec.title}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+      <AboutPage/>
+     
 
       {/* Portfolio Gallery */}
       <section id="expertise" className="bg-background min-h-[100vh] lg:max-h-[100vh] px-6 py-20">
