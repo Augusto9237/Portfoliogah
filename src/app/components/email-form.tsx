@@ -77,7 +77,7 @@ export default function EmailForm() {
       >
         <div className="flex items-center gap-2">
           <Mail className="h-5 w-5 text-primary" />
-          <span className="uppercase tracking-[0.18em] text-muted">Envie uma mensagem</span>
+          <span className="uppercase tracking-[0.18em] text-muted max-sm:text-sm">Envie uma mensagem</span>
         </div>
         <FieldGroup className="gap-5">
           <Controller

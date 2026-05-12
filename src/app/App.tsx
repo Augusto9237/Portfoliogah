@@ -106,7 +106,7 @@ export default function App() {
                 <div className="space-y-5">
                   <div className="flex items-center gap-2">
                     <Zap className="h-5 w-5 text-primary" />
-                    <span className="uppercase tracking-[0.18em] text-muted">Atendimento Rápido</span>
+                    <span className="uppercase tracking-[0.18em] text-muted max-sm:text-sm">Atendimento Rápido</span>
                   </div>
                   <FieldLabel
                     htmlFor="contact-name"
@@ -133,7 +133,7 @@ export default function App() {
                 <div className="space-y-5">
                   <div className="flex items-center gap-2">
                     <Zap className="h-5 w-5 text-primary" />
-                    <span className="uppercase tracking-[0.18em] text-muted">Outros Contatos</span>
+                    <span className="uppercase tracking-[0.18em] text-muted max-sm:text-sm">Outros Contatos</span>
                   </div>
                   <a className="flex items-center gap-3 border-b border-border pb-4 text-muted transition-colors hover:text-primary max-sm:text-sm">
                     <Mail className="h-5 w-5 text-primary" />
