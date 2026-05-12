@@ -50,7 +50,7 @@ export default function EmailForm() {
 
   async function onSubmit(values: FormValues) {
     const formData = new FormData()
-    formData.append("access_key", import.meta.env.ACESS_KEY)
+    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_KEY)
     formData.append("name", values.name)
     formData.append("email", values.email)
     formData.append("message", values.message)
