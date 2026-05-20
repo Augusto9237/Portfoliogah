@@ -8,6 +8,7 @@ import img3 from "../assets/Foto_de_Augusto_Sousa_(3).jpg";
 import img2 from "../assets/Foto_de_Augusto_Sousa_(2).jpg";
 import img1 from "../assets/Foto_de_Augusto_Sousa_(1).jpg";
 import imgBase1 from "../assets/Foto_de_Augusto_Sousa-1.jpg";
+import { Brands } from "@/components/brands";
 
 const carouselImages = [
     {
@@ -60,9 +61,11 @@ const carouselImages = [
     },
   ];
 
+ 
+
 export default function PortfolioPage() {
     return(
-        <section id="skills" className=" overflow-hidden px-6 py-20 h-full max-h-[100dvh] min-h-[100dvh]">
+        <section id="skills" className=" overflow-hidden px-6 py-20 h-full min-h-[100dvh] max-h-fit">
         <div className="max-w-6xl mx-auto text-center">
           <span className="font-manrope text-sm max-sm:text-xs uppercase tracking-[0.35em] text-primary">
             Portfólio
@@ -71,6 +74,7 @@ export default function PortfolioPage() {
             Trabalhos Realizados
           </h2>
           <CarouselPortfolio carouselImages={carouselImages} />
+          <Brands/>
         </div>
       </section>
     )
