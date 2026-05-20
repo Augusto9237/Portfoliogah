@@ -35,7 +35,7 @@ export function Brands(){
     ]
 
     return(
-        <div className="mt-10 space-y-6">
+        <div className="mt-10 space-y-6 px-6">
             <h4 className="font-manrope text-xs font-semibold uppercase tracking-[0.35em] text-primary">Marcas que Confiam</h4>
         <div className="grid grid-cols-4 max-sm:grid-cols-2 gap-5">
             {brands.map((brand) => (

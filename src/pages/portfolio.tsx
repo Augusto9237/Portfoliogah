@@ -65,7 +65,7 @@ const carouselImages = [
 
 export default function PortfolioPage() {
     return(
-        <section id="skills" className=" overflow-hidden px-6 py-20 h-full min-h-[100dvh] max-h-fit">
+        <section id="skills" className=" overflow-hidden py-20 h-full min-h-[100dvh] max-h-fit">
         <div className="max-w-6xl mx-auto text-center">
           <span className="font-manrope text-sm max-sm:text-xs uppercase tracking-[0.35em] text-primary">
             Portfólio
